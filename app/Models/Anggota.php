@@ -4,8 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Anggota extends Model
 {
@@ -14,21 +12,8 @@ class Anggota extends Model
     protected $table = 'anggotas';
 
     protected $fillable = [
-        'user_id',
         'nama',
         'email',
         'no_telepon',
     ];
-
-    // Relasi ke akun pengguna
-    public function user(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'user_id');
-    }
-
-    // Relasi ke peminjaman
-    public function peminjamans(): HasMany
-    {
-        return $this->hasMany(Peminjaman::class, 'anggota_id');
-    }
 }

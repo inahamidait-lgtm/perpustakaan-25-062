@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Peminjaman extends Model
 {
@@ -17,18 +16,5 @@ class Peminjaman extends Model
         'buku_id',
         'tanggal_pinjam',
         'tanggal_kembali',
-        'status',
     ];
-
-    // Relasi ke anggota
-    public function anggota(): BelongsTo
-    {
-        return $this->belongsTo(Anggota::class, 'anggota_id');
-    }
-
-    // Relasi ke buku
-    public function buku(): BelongsTo
-    {
-        return $this->belongsTo(Buku::class, 'buku_id');
-    }
 }

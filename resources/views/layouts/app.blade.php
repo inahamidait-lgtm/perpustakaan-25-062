@@ -1,39 +1,73 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <title>{{ config('app.name', 'Pustaka Kita') }}</title>
+    <title>@yield('title', 'Pustaka Kita')</title>
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
 
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
+<body class="site-body">
 
-    <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100">
+    <header class="main-header">
+        <div class="header-container">
 
-            @include('layouts.navigation')
+            <a href="{{ route('home') }}" class="main-brand">
 
-            <!-- Page Heading -->
-            @isset($header)
-                <header class="bg-white shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
-                    </div>
-                </header>
-            @endisset
+                <div class="brand-logo-box">
+                    📚
+                </div>
 
-            <!-- Page Content -->
-            <main>
-                @yield('content')
-            </main>
+                <div class="brand-text">
+                    <strong>Pustaka Kita</strong>
+                    <span>Bacaan hari ini, masa depan nanti</span>
+                </div>
+
+            </a>
+
+            <nav class="main-nav">
+
+                <a href="{{ route('home') }}"
+                   class="{{ request()->routeIs('home') ? 'is-active' : '' }}">
+                    🏠 Beranda
+                </a>
+
+                <a href="{{ route('buku.index') }}"
+                   class="{{ request()->routeIs('buku.*') ? 'is-active' : '' }}">
+                    📚 Daftar Buku
+                </a>
+
+            </nav>
 
         </div>
-    </body>
+    </header>
+
+
+    <main class="main-content">
+
+        @yield('content')
+
+    </main>
+
+
+    <footer class="site-footer">
+
+        <div class="footer-container">
+
+            <p>
+                &copy; {{ date('Y') }}
+                Pustaka Kita — dijaga dan dirawat sejak 2026.
+            </p>
+
+            <p class="footer-note">
+                Modul Laravel 13 · MVC · Blade Templating
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
 </html>

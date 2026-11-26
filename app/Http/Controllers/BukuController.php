@@ -3,16 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\Buku;
-use App\Models\Kategori;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 
 class BukuController
 {
     public function index(Request $request)
     {
         $search = $request->search;
-        $kategoris = Kategori::all();
 
         $daftarBuku = Buku::with('kategori')
             ->when($search, function ($query) use ($search) {
@@ -24,6 +21,7 @@ class BukuController
             })
             ->get()
             ->map(function ($buku, $index) {
+
                 $gambar = [
                     'image/foto1.jpeg',
                     'image/foto2.jpeg',
@@ -34,7 +32,6 @@ class BukuController
 
                 return [
                     'id' => $buku->id,
-                    'kategori_id' => $buku->kategori_id,
                     'judul' => $buku->judul,
                     'penulis' => $buku->penulis,
                     'tanggal_terbit' => $buku->tahun_terbit,
@@ -42,12 +39,8 @@ class BukuController
                     'gambar' => $gambar[$index % count($gambar)],
                 ];
             });
-//A1 XSS
-        return view('buku.index', compact(
-            'daftarBuku',
-            'search',
-            'kategoris'
-        ));
+
+        return view('buku.index', compact('daftarBuku', 'search'));
     }
 
     public function show($id)
@@ -69,17 +62,4 @@ class BukuController
 
         return view('buku.detail', compact('buku'));
     }
-
-    // A2 Memperbaiki celah SQL Injection
-    public function cari(Request $request)
-    {
-    $judul = $request->query('judul');
-
-    $hasil = DB::select(
-        'SELECT * FROM bukus WHERE judul = ?',
-        [$judul]
-    );
-
-    return response()->json($hasil);
-}
 }

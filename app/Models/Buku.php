@@ -16,15 +16,8 @@ class Buku extends Model
         'tahun_terbit',
     ];
 
-    // Relasi buku dengan kategori
     public function kategori(): BelongsTo
     {
         return $this->belongsTo(Kategori::class, 'kategori_id');
-    }
-
-    // Relasi buku dengan peminjaman
-    public function peminjamans()
-    {
-        return $this->hasMany(Peminjaman::class, 'buku_id');
     }
 }
